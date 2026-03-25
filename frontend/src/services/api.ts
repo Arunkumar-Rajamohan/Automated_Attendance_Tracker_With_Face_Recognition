@@ -32,17 +32,28 @@ api.interceptors.response.use(
   }
 )
 
+// export const authAPI = {
+//   adminLogin: (password: string) => {
+//     if (isDemoMode()) {
+//       return mockAuthAPI.adminLogin(password)
+//     }
+//     return api.post('/admin/login', { password })
+//   },
+//   userLogin: (username: string, password: string) => {
+//     if (isDemoMode()) {
+//       return mockAuthAPI.userLogin(username, password)
+//     }
+//     return api.post('/user/login', { username, password })
+//   },
+//   // Legacy login for backward compatibility
+//   login: (password: string) => api.post('/login', { password }),
+// }
+
 export const authAPI = {
   adminLogin: (password: string) => {
-    if (isDemoMode()) {
-      return mockAuthAPI.adminLogin(password)
-    }
     return api.post('/admin/login', { password })
   },
   userLogin: (username: string, password: string) => {
-    if (isDemoMode()) {
-      return mockAuthAPI.userLogin(username, password)
-    }
     return api.post('/user/login', { username, password })
   },
   // Legacy login for backward compatibility
@@ -107,9 +118,9 @@ export const adminAPI = {
     api.post('/admin/notices', notice),
   deleteNotice: (noticeId: string) => api.delete(`/admin/notices/${noticeId}`),
   getAttendanceHistory: () => {
-    if (isDemoMode()) {
-      return mockAdminAPI.getAttendanceHistory()
-    }
+    // if (isDemoMode()) {
+    //   return mockAdminAPI.getAttendanceHistory()
+    // }
     return api.get('/admin/attendance-history')
   },
   

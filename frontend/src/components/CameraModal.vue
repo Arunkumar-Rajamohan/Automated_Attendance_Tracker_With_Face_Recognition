@@ -428,6 +428,8 @@ onUnmounted(() => {
   z-index: 1000;
   backdrop-filter: blur(10px);
   animation: modalFadeIn 0.3s ease;
+  overflow-y: auto; /* ← ADD THIS */
+  padding: 2rem 0; /* ← ADD THIS */
 }
 
 @keyframes modalFadeIn {
@@ -441,12 +443,15 @@ onUnmounted(() => {
   border-radius: 24px;
   max-width: 600px;
   width: 90%;
-  max-height: 90vh;
+  max-height: 80vh; /* ← CHANGE to 80vh */
   overflow: hidden;
   backdrop-filter: blur(20px);
   box-shadow: 0 25px 60px rgba(0, 0, 0, 0.5);
   animation: modalSlideIn 0.3s ease;
   position: relative;
+  display: flex; /* ← ADD */
+  flex-direction: column; /* ← ADD */
+  margin: auto; /* ← ADD */
 }
 
 @keyframes modalSlideIn {
@@ -531,6 +536,9 @@ onUnmounted(() => {
 
 .modal-body {
   padding: 2rem;
+  flex: 1; /* ← ADD */
+  overflow-y: auto; /* ← ADD */
+  min-height: 0; /* ← ADD */
 }
 
 .camera-section {
@@ -785,6 +793,7 @@ onUnmounted(() => {
   border-top: 1px solid rgba(255, 255, 255, 0.1);
   justify-content: flex-end;
   background: rgba(255, 255, 255, 0.02);
+  flex-shrink: 0; /* ← ADD */
 }
 
 .btn {
@@ -1217,5 +1226,35 @@ onUnmounted(() => {
   .modal-close:active {
     transform: scale(0.95);
   }
+  
+.modal-footer {
+  position: sticky;
+  bottom: 0;
+  background: rgba(26, 26, 46, 0.98) !important;
+  backdrop-filter: blur(10px);
+  z-index: 100;
+  flex-shrink: 0;
+}
+
+.modal-body {
+  overflow-y: auto;
+  flex: 1;
+}
+
+.modal-container {
+  display: flex;
+  flex-direction: column;
+}
+
+/* Force buttons to show */
+.btn {
+  display: flex !important;
+}
+
+
+
+
+
+
 }
 </style>

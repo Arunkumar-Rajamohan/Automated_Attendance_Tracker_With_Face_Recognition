@@ -150,49 +150,75 @@ class Database:
             conn.close()
     
     def get_user(self, user_id):
-        """Get user by ID"""
+        import os
+        
         conn = self.get_connection()
         cursor = conn.cursor()
+        cursor.execute('''
+            SELECT user_id, name, username, type, class_section, registered_date, password_hash
+            FROM users WHERE user_id = ?
+        ''', (user_id,))
         
-        cursor.execute('SELECT * FROM users WHERE user_id = ?', (user_id,))
-        result = cursor.fetchone()
+        row = cursor.fetchone()
         conn.close()
         
-        if result:
-            return {
-                'id': result[0],
-                'user_id': result[1],
-                'name': result[2],
-                'username': result[3],
-                'password_hash': result[4],
-                'type': result[5],
-                'class_section': result[6],
-                'registered_date': result[7],
-                'is_active': result[8]
+        if row:
+            user = {
+                'user_id': row[0],
+                'name': row[1],
+                'username': row[2],
+                'type': row[3],
+                'class_section': row[4],
+                'registered_date': row[5],
+                'password_hash': row[6]
             }
+            
+            # Check if face folder exists
+            face_folder = f"static/faces/{user['name']}_{user['user_id']}"
+            if os.path.exists(face_folder):
+                image_files = [f for f in os.listdir(face_folder) if f.endswith(('.jpg', '.jpeg', '.png'))]
+                user['has_face_data'] = len(image_files) > 0
+            else:
+                user['has_face_data'] = False
+            
+            return user
         return None
+
+    
     
     def get_user_by_username(self, username):
-        """Get user by username for authentication"""
+        import os
+        
         conn = self.get_connection()
         cursor = conn.cursor()
+        cursor.execute('''
+            SELECT user_id, name, username, type, class_section, registered_date, password_hash
+            FROM users WHERE username = ?
+        ''', (username,))
         
-        cursor.execute('SELECT * FROM users WHERE username = ? AND is_active = 1', (username,))
-        result = cursor.fetchone()
-        conn.close()
+        row = cursor.fetchone()
+        conn.close()  # Don't forget to close!
         
-        if result:
-            return {
-                'id': result[0],
-                'user_id': result[1],
-                'name': result[2],
-                'username': result[3],
-                'password_hash': result[4],
-                'type': result[5],
-                'class_section': result[6],
-                'registered_date': result[7],
-                'is_active': result[8]
+        if row:
+            user = {
+                'user_id': row[0],
+                'name': row[1],
+                'username': row[2],
+                'type': row[3],
+                'class_section': row[4],
+                'registered_date': row[5],
+                'password_hash': row[6]
             }
+            
+            # Check if face folder exists
+            face_folder = f"static/faces/{user['name']}_{user['user_id']}"
+            if os.path.exists(face_folder):
+                image_files = [f for f in os.listdir(face_folder) if f.endswith(('.jpg', '.jpeg', '.png'))]
+                user['has_face_data'] = len(image_files) > 0
+            else:
+                user['has_face_data'] = False
+            
+            return user
         return None
     
     def update_user_password(self, user_id, password_hash):
@@ -238,17 +264,22 @@ class Database:
         return users
     
     def delete_user(self, user_id):
-        """Soft delete a user"""
+        """Permanently delete a user and related data"""
         conn = self.get_connection()
         cursor = conn.cursor()
         
-        cursor.execute('UPDATE users SET is_active = 0 WHERE user_id = ?', (user_id,))
-        # Also delete associated face data
+        # Delete related records first
+        cursor.execute('DELETE FROM attendance WHERE user_id = ?', (user_id,))
         cursor.execute('DELETE FROM face_data WHERE user_id = ?', (user_id,))
+        
+        # Then delete the user
+        cursor.execute('DELETE FROM users WHERE user_id = ?', (user_id,))
+        rows_deleted = cursor.rowcount
         
         conn.commit()
         conn.close()
-        return cursor.rowcount > 0
+    
+        return rows_deleted > 0
     
     def update_user(self, user_id, user_data):
         """Update user information"""
@@ -371,6 +402,23 @@ class Database:
         current_time = datetime.now().strftime('%H:%M:%S')
         
         return self.add_attendance(user_id, name, current_date, current_time, type)
+    
+    def get_attendance_by_date_and_user(self, date, user_id):
+        """Check if user has already marked attendance for a specific date"""
+        conn = self.get_connection()
+        cursor = conn.cursor()
+        
+        cursor.execute('''
+            SELECT * FROM attendance 
+            WHERE date = ? AND user_id = ?
+        ''', (date, user_id))
+        
+        row = cursor.fetchone()
+        conn.close()
+        
+        return row is not None
+
+
     
     def get_attendance(self, date_str=None):
         """Get attendance records for a specific date or all"""

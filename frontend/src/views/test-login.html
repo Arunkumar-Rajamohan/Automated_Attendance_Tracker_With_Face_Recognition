@@ -1,0 +1,252 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Test Real User Login</title>
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            max-width: 600px;
+            margin: 50px auto;
+            padding: 20px;
+            background: #1a1a2e;
+            color: #eee;
+        }
+        .test-section {
+            background: #16213e;
+            padding: 20px;
+            margin: 20px 0;
+            border-radius: 10px;
+            border: 1px solid #0f3460;
+        }
+        h1 { color: #00d4ff; }
+        h2 { color: #4ecca3; margin-top: 0; }
+        button {
+            background: #00d4ff;
+            color: #000;
+            border: none;
+            padding: 10px 20px;
+            margin: 5px;
+            border-radius: 5px;
+            cursor: pointer;
+            font-weight: bold;
+        }
+        button:hover { background: #4ecca3; }
+        input {
+            padding: 8px;
+            margin: 5px 0;
+            width: 100%;
+            background: #0f3460;
+            border: 1px solid #00d4ff;
+            color: #fff;
+            border-radius: 5px;
+        }
+        .result {
+            background: #0f3460;
+            padding: 15px;
+            margin-top: 10px;
+            border-radius: 5px;
+            border-left: 3px solid #4ecca3;
+            white-space: pre-wrap;
+            font-family: monospace;
+            font-size: 12px;
+        }
+        .error { border-left-color: #ff6b6b; }
+        .success { border-left-color: #4ecca3; }
+        label { 
+            display: block; 
+            margin: 10px 0 5px 0;
+            font-weight: bold;
+            color: #4ecca3;
+        }
+    </style>
+</head>
+<body>
+    <h1>🧪 Test Real User Login</h1>
+    <p>Use this page to test if your real users can login to the backend.</p>
+
+    <!-- Test 1: Check Users -->
+    <div class="test-section">
+        <h2>1️⃣ Check All Users in Database</h2>
+        <p>See all users that exist in your database:</p>
+        <button onclick="checkUsers()">📋 Show All Users</button>
+        <div id="users-result"></div>
+    </div>
+
+    <!-- Test 2: Test Login -->
+    <div class="test-section">
+        <h2>2️⃣ Test User Login</h2>
+        <p>Try logging in with your real user credentials:</p>
+        
+        <label>Username:</label>
+        <input type="text" id="username" placeholder="e.g., Arun" value="Arun">
+        
+        <label>Password:</label>
+        <input type="password" id="password" placeholder="e.g., password" value="password">
+        
+        <button onclick="testLogin()">🔐 Test Login</button>
+        <div id="login-result"></div>
+    </div>
+
+    <!-- Test 3: Quick Login Buttons -->
+    <div class="test-section">
+        <h2>3️⃣ Quick Test (Known Users)</h2>
+        <p>Test login with known users from your database:</p>
+        
+        <button onclick="testQuickLogin('Arun', 'password')">Test: Arun</button>
+        <button onclick="testQuickLogin('Siva', 'demo123')">Test: Siva</button>
+        <button onclick="testQuickLogin('abc', 'demo123')">Test: abc</button>
+        
+        <div id="quick-result"></div>
+    </div>
+
+    <!-- Test 4: Check Specific User -->
+    <div class="test-section">
+        <h2>4️⃣ Check Specific User Details</h2>
+        <p>Get detailed info about a user:</p>
+        
+        <label>Username to check:</label>
+        <input type="text" id="check-username" placeholder="e.g., Arun" value="Arun">
+        
+        <button onclick="checkUser()">🔍 Check User</button>
+        <div id="user-check-result"></div>
+    </div>
+
+    <script>
+        const API_BASE = 'http://localhost:5000';
+
+        function showResult(elementId, data, isError = false) {
+            const el = document.getElementById(elementId);
+            el.className = isError ? 'result error' : 'result success';
+            el.textContent = typeof data === 'object' ? JSON.stringify(data, null, 2) : data;
+        }
+
+        async function checkUsers() {
+            try {
+                const response = await fetch(`${API_BASE}/api/admin/users`);
+                const data = await response.json();
+                
+                if (response.ok) {
+                    const userList = data.users.map(u => 
+                        `- ${u.name} (${u.username}) - ${u.type} - Has password: ${u.has_password ? '✅' : '❌'} - Face data: ${u.has_face_data ? '✅' : '❌'}`
+                    ).join('\n');
+                    
+                    showResult('users-result', 
+                        `✅ Found ${data.users.length} users:\n\n${userList}`, 
+                        false
+                    );
+                } else {
+                    showResult('users-result', `❌ Error: ${JSON.stringify(data, null, 2)}`, true);
+                }
+            } catch (error) {
+                showResult('users-result', `❌ Network Error: ${error.message}`, true);
+            }
+        }
+
+        async function testLogin() {
+            const username = document.getElementById('username').value;
+            const password = document.getElementById('password').value;
+            
+            if (!username || !password) {
+                showResult('login-result', '❌ Please enter both username and password', true);
+                return;
+            }
+
+            try {
+                const response = await fetch(`${API_BASE}/api/user/login`, {
+                    method: 'POST',
+                    headers: { 'Content-Type': 'application/json' },
+                    body: JSON.stringify({ username, password })
+                });
+                
+                const data = await response.json();
+                
+                if (response.ok) {
+                    showResult('login-result', 
+                        `✅ LOGIN SUCCESS!\n\n` +
+                        `Username: ${data.user.name}\n` +
+                        `Role: ${data.role}\n` +
+                        `User ID: ${data.user.id}\n` +
+                        `Type: ${data.user.type}\n` +
+                        `Token: ${data.access_token.substring(0, 20)}...`, 
+                        false
+                    );
+                } else {
+                    showResult('login-result', 
+                        `❌ LOGIN FAILED\n\n` +
+                        `Status: ${response.status}\n` +
+                        `Message: ${data.message || 'Invalid credentials'}`, 
+                        true
+                    );
+                }
+            } catch (error) {
+                showResult('login-result', 
+                    `❌ NETWORK ERROR\n\n${error.message}\n\nIs backend running?`, 
+                    true
+                );
+            }
+        }
+
+        async function testQuickLogin(username, password) {
+            document.getElementById('username').value = username;
+            document.getElementById('password').value = password;
+            
+            try {
+                const response = await fetch(`${API_BASE}/api/user/login`, {
+                    method: 'POST',
+                    headers: { 'Content-Type': 'application/json' },
+                    body: JSON.stringify({ username, password })
+                });
+                
+                const data = await response.json();
+                
+                if (response.ok) {
+                    showResult('quick-result', `✅ ${username} login SUCCESS!`, false);
+                } else {
+                    showResult('quick-result', 
+                        `❌ ${username} login FAILED\n\n${data.message || 'Try different password'}`, 
+                        true
+                    );
+                }
+            } catch (error) {
+                showResult('quick-result', `❌ Error: ${error.message}`, true);
+            }
+        }
+
+        async function checkUser() {
+            const username = document.getElementById('check-username').value;
+            
+            if (!username) {
+                showResult('user-check-result', '❌ Please enter a username', true);
+                return;
+            }
+
+            try {
+                const response = await fetch(`${API_BASE}/api/debug/check-user/${username}`);
+                const data = await response.json();
+                
+                if (data.exists) {
+                    showResult('user-check-result', 
+                        `✅ User Found!\n\n` +
+                        `Username: ${data.username}\n` +
+                        `Name: ${data.name}\n` +
+                        `ID: ${data.user_id}\n` +
+                        `Type: ${data.type}\n` +
+                        `Has Password: ${data.has_password_hash ? '✅' : '❌'}\n` +
+                        `Password Hash Length: ${data.password_hash_length} chars`, 
+                        false
+                    );
+                } else {
+                    showResult('user-check-result', `❌ User "${username}" not found`, true);
+                }
+            } catch (error) {
+                showResult('user-check-result', `❌ Error: ${error.message}`, true);
+            }
+        }
+
+        // Auto-load users on page load
+        window.onload = () => {
+            checkUsers();
+        };
+    </script>
+</body>
+</html>

@@ -169,6 +169,11 @@ const error = ref('')
 const isAdminLogin = computed(() => props.userType === 'admin')
 
 const handleLogin = async () => {
+  console.log('🔐 Frontend login attempt:', {
+    username: username.value,
+    password: password.value,
+    isAdmin: isAdminLogin.value
+  })
   // Validation
   if (isAdminLogin.value) {
     if (!password.value) {

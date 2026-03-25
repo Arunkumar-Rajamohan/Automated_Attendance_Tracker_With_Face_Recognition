@@ -313,15 +313,30 @@
                 </div>
               </div>
             </div>
-            
             <!-- Attendance History -->
             <div class="attendance-history">
               <h4>Recent Attendance History</h4>
               <div v-if="attendanceHistory && Object.keys(attendanceHistory).length > 0" class="history-container">
-                <div v-for="(records, date) in attendanceHistory" :key="date" class="history-item">
+                <div v-for="(records, date) in attendanceHistory" :key="date" class="history-group">
                   <div class="history-header">
-                    <span class="history-date">{{ formatDateKey(date) }}</span>
+                    <span class="history-date">📅 {{ formatDateKey(date) }}</span>
                     <span class="history-count">{{ records.length }} records</span>
+                  </div>
+                  
+                  <!-- Show individual attendance records -->
+                  <div class="history-records">
+                    <div v-for="(record, index) in records" :key="index" class="attendance-record">
+                      <div class="record-info">
+                        <span class="record-name">👤 {{ record.name }}</span>
+                        <span class="record-id">{{ record.user_id }}</span>
+                      </div>
+                      <div class="record-details">
+                        <span class="record-time">🕐 {{ record.time }}</span>
+                        <span class="record-status" :class="`status-${record.status?.toLowerCase()}`">
+                          {{ record.status || 'Present' }}
+                        </span>
+                      </div>
+                    </div>
                   </div>
                 </div>
               </div>
@@ -904,22 +919,54 @@ const totalUsers = computed(() => {
 })
 
 // Methods
+
 const loadUsers = async () => {
+  console.log('🔄 Loading users from backend...')
   try {
-    const response = await adminAPI.getUsers()
+    // Direct API call to bypass any middleware issues
+    const response = await fetch('http://localhost:5000/api/admin/users', {
+      method: 'GET',
+      headers: {
+        'Content-Type': 'application/json'
+      }
+    })
+    
+    console.log('📡 Response status:', response.status)
+    
+    if (!response.ok) {
+      console.error('❌ API Error:', response.status, response.statusText)
+      const errorText = await response.text()
+      console.error('Error details:', errorText)
+      throw new Error(`HTTP ${response.status}: ${response.statusText}`)
+    }
+    
+    const data = await response.json()
+    console.log('✅ Raw API response:', data)
+    
     // Convert array to object for backward compatibility
-    const usersArray = response.data.users || []
+    const usersArray = data.users || []
+    console.log(`📊 Processing ${usersArray.length} users:`, usersArray)
+    
     const usersObject: Record<string, any> = {}
-    usersArray.forEach((user: any, index: number) => {
+    usersArray.forEach((user: any) => {
       const key = `${user.name}_${user.id}`
       usersObject[key] = {
         ...user,
         key: key
       }
     })
+    
     users.value = usersObject
-  } catch (error) {
-    console.error('Error loading users:', error)
+    console.log('✅ Successfully loaded users:', Object.keys(usersObject))
+    console.log('Total users:', Object.keys(usersObject).length)
+    
+  } catch (error: any) {
+    console.error('❌ Error loading users:', error)
+    console.error('Error type:', error.constructor.name)
+    console.error('Error message:', error.message)
+    
+    // Show alert to user
+    alert(`Failed to load users!\n\nError: ${error.message}\n\nCheck console (F12) for details.`)
   }
 }
 
@@ -935,9 +982,31 @@ const loadNotices = async () => {
 const loadAttendanceHistory = async () => {
   try {
     const response = await adminAPI.getAttendanceHistory()
-    attendanceHistory.value = response.data.history
+    
+    console.log('📊 Attendance API response:', response.data)
+    
+    if (response.data && response.data.records) {
+      // Group records by date
+      const grouped: Record<string, any[]> = {}
+      
+      response.data.records.forEach((record: any) => {
+        const date = record.date
+        if (!grouped[date]) {
+          grouped[date] = []
+        }
+        grouped[date].push(record)
+      })
+      
+      attendanceHistory.value = grouped
+      console.log(`✅ Loaded ${response.data.records.length} attendance records`)
+      console.log('Grouped by date:', Object.keys(grouped))
+    } else {
+      console.warn('⚠️ No attendance records in response')
+      attendanceHistory.value = {}
+    }
   } catch (error) {
-    console.error('Error loading attendance history:', error)
+    console.error('❌ Error loading attendance:', error)
+    attendanceHistory.value = {}
   }
 }
 
@@ -1261,13 +1330,17 @@ const formatDate = (dateString: string) => {
 }
 
 const formatDateKey = (dateKey: string) => {
-  // Convert MM_DD_YY to readable format
-  const [month, day, year] = dateKey.split('_')
-  return new Date(2000 + parseInt(year), parseInt(month) - 1, parseInt(day)).toLocaleDateString('en-US', {
-    month: 'short',
-    day: 'numeric',
-    year: 'numeric'
-  })
+  try {
+    // Dates are in "YYYY-MM-DD" format, just parse directly
+    return new Date(dateKey).toLocaleDateString('en-US', {
+      month: 'short',
+      day: 'numeric',
+      year: 'numeric'
+    })
+  } catch (error) {
+    console.error('Error formatting date:', dateKey, error)
+    return dateKey
+  }
 }
 
 onMounted(() => {
@@ -3543,6 +3616,136 @@ const onRegistrationSuccess = async (message: string) => {
   animation: spin 1s linear infinite;
   display: inline-block;
 }
+
+.attendance-history {
+  background: var(--input-background);
+  padding: 24px;
+  border-radius: 12px;
+}
+
+.attendance-history h4 {
+  margin-bottom: 20px;
+  color: var(--text-primary);
+  font-size: 1.2rem;
+  font-weight: 600;
+}
+
+.history-container {
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+  max-height: 500px;
+  overflow-y: auto;
+}
+
+.history-group {
+  background: var(--card-background);
+  border-radius: 12px;
+  padding: 16px;
+  border: 1px solid var(--border-color);
+}
+
+.history-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding-bottom: 12px;
+  border-bottom: 2px solid var(--border-color);
+  margin-bottom: 12px;
+}
+
+.history-date {
+  font-weight: 600;
+  color: var(--text-primary);
+  font-size: 1rem;
+}
+
+.history-count {
+  font-size: 0.85rem;
+  color: var(--text-secondary);
+  padding: 4px 12px;
+  background: var(--input-background);
+  border-radius: 12px;
+}
+
+.history-records {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.attendance-record {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 12px;
+  background: var(--input-background);
+  border-radius: 8px;
+  border-left: 3px solid var(--accent-color);
+  transition: all 0.3s ease;
+}
+
+.attendance-record:hover {
+  transform: translateX(4px);
+  background: rgba(255, 255, 255, 0.05);
+}
+
+.record-info {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+}
+
+.record-name {
+  font-weight: 600;
+  color: var(--text-primary);
+  font-size: 0.95rem;
+}
+
+.record-id {
+  font-size: 0.8rem;
+  color: var(--text-secondary);
+  opacity: 0.8;
+}
+
+.record-details {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+
+.record-time {
+  font-size: 0.85rem;
+  color: var(--text-secondary);
+  font-weight: 500;
+}
+
+.record-status {
+  padding: 4px 12px;
+  border-radius: 12px;
+  font-size: 0.75rem;
+  font-weight: 600;
+  text-transform: uppercase;
+}
+
+.record-status.status-present {
+  background: rgba(34, 197, 94, 0.2);
+  color: #22c55e;
+  border: 1px solid rgba(34, 197, 94, 0.3);
+}
+
+.record-status.status-late {
+  background: rgba(251, 191, 36, 0.2);
+  color: #fbbf24;
+  border: 1px solid rgba(251, 191, 36, 0.3);
+}
+
+.record-status.status-absent {
+  background: rgba(239, 68, 68, 0.2);
+  color: #ef4444;
+  border: 1px solid rgba(239, 68, 68, 0.3);
+}
+
 
 @keyframes spin {
   0% { transform: rotate(0deg); }

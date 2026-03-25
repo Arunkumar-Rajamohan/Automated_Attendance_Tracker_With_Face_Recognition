@@ -1,0 +1,413 @@
+{
+  "export_timestamp": "20260216_233709",
+  "users": [
+    {
+      "id": 13,
+      "user_id": "SEC22CS080",
+      "name": "Arun",
+      "username": "Arun",
+      "password_hash": "$2b$12$wVAp1heNSbuE0JuHho0wrOAlxxxKcKMGCe9oRCN5pypGAUsySyBwy",
+      "type": "student",
+      "class_section": "CS 4th B",
+      "registered_date": "2026-02-14 21:10:53",
+      "is_active": 1
+    },
+    {
+      "id": 12,
+      "user_id": "SEC22CS010",
+      "name": "Karthi",
+      "username": "Karthi",
+      "password_hash": "$2b$12$/VvY6mEDShlJCGIW9/XJ3.cD6sdK0562FlorjdfiiyVapRN3CYMZS",
+      "type": "student",
+      "class_section": "CS 4th B",
+      "registered_date": "2026-02-13 17:42:15",
+      "is_active": 1
+    },
+    {
+      "id": 3,
+      "user_id": "SEC22CS001",
+      "name": "Siva",
+      "username": "Siva",
+      "password_hash": "$2b$12$k.lyYi9xcKAaaW1O.uAit.bFGNicsKFfy9GvoULeyaL11V9jA7.aa",
+      "type": "student",
+      "class_section": "CS 4th B",
+      "registered_date": "2026-02-06 20:08:45",
+      "is_active": 1
+    },
+    {
+      "id": 9,
+      "user_id": "SEc1233",
+      "name": "Vimal",
+      "username": "vimal",
+      "password_hash": "$2b$12$8KhzlQ7S4hviVgiYSqB52eCquOimZMzzFHxgx38LunMVxsXsDDCCO",
+      "type": "student",
+      "class_section": "CS 4th C",
+      "registered_date": "2026-02-09 04:10:05",
+      "is_active": 1
+    }
+  ],
+  "notices": [],
+  "attendance_history": {
+    "2026-02-16": [
+      {
+        "user_id": "SEC22CS010",
+        "name": "Karthi",
+        "date": "2026-02-16",
+        "time": "23:31:37",
+        "type": "23:31:37"
+      }
+    ],
+    "2026-02-15": [
+      {
+        "user_id": "SEC22CS010",
+        "name": "Karthi",
+        "date": "2026-02-15",
+        "time": "00:20:40",
+        "type": "00:20:40"
+      }
+    ]
+  },
+  "analytics": {
+    "basic_stats": {
+      "total_users": 4,
+      "today_attendance": 0,
+      "students_today": 0,
+      "employees_today": 0,
+      "total_notices": 0
+    },
+    "weekly_trends": [
+      {
+        "date": "02_10_26",
+        "total": 0,
+        "students": 0,
+        "employees": 0
+      },
+      {
+        "date": "02_11_26",
+        "total": 0,
+        "students": 0,
+        "employees": 0
+      },
+      {
+        "date": "02_12_26",
+        "total": 0,
+        "students": 0,
+        "employees": 0
+      },
+      {
+        "date": "02_13_26",
+        "total": 0,
+        "students": 0,
+        "employees": 0
+      },
+      {
+        "date": "02_14_26",
+        "total": 0,
+        "students": 0,
+        "employees": 0
+      },
+      {
+        "date": "02_15_26",
+        "total": 0,
+        "students": 0,
+        "employees": 0
+      },
+      {
+        "date": "02_16_26",
+        "total": 0,
+        "students": 0,
+        "employees": 0
+      }
+    ],
+    "monthly_summary": {
+      "unique_attendees": 1,
+      "total_records": 2,
+      "student_percentage": 0.0
+    },
+    "top_attendees": [
+      {
+        "user_id": "SEC22CS010",
+        "name": "Karthi",
+        "attendance_count": 2
+      }
+    ],
+    "monthly_trend": [
+      {
+        "month": "Aug 2024",
+        "attendance": 2156,
+        "students": 1924,
+        "employees": 232
+      },
+      {
+        "month": "Sep 2024",
+        "attendance": 2298,
+        "students": 2045,
+        "employees": 253
+      },
+      {
+        "month": "Oct 2024",
+        "attendance": 2187,
+        "students": 1956,
+        "employees": 231
+      },
+      {
+        "month": "Nov 2024",
+        "attendance": 2345,
+        "students": 2089,
+        "employees": 256
+      },
+      {
+        "month": "Dec 2024",
+        "attendance": 1876,
+        "students": 1678,
+        "employees": 198
+      },
+      {
+        "month": "Jan 2025",
+        "attendance": 2847,
+        "students": 2541,
+        "employees": 306
+      }
+    ],
+    "weekly_pattern": [
+      {
+        "day": "Monday",
+        "average": 148,
+        "students": 132,
+        "employees": 16
+      },
+      {
+        "day": "Tuesday",
+        "average": 152,
+        "students": 135,
+        "employees": 17
+      },
+      {
+        "day": "Wednesday",
+        "average": 145,
+        "students": 129,
+        "employees": 16
+      },
+      {
+        "day": "Thursday",
+        "average": 149,
+        "students": 133,
+        "employees": 16
+      },
+      {
+        "day": "Friday",
+        "average": 142,
+        "students": 127,
+        "employees": 15
+      },
+      {
+        "day": "Saturday",
+        "average": 89,
+        "students": 78,
+        "employees": 11
+      },
+      {
+        "day": "Sunday",
+        "average": 34,
+        "students": 28,
+        "employees": 6
+      }
+    ],
+    "recent_system_activity": [
+      {
+        "type": "attendance",
+        "user_id": "CS005",
+        "user_name": "Ivy Chen",
+        "timestamp": "2026-02-16 00:37:09",
+        "action": "Marked attendance"
+      },
+      {
+        "type": "attendance",
+        "user_id": "CS005",
+        "user_name": "David Wilson",
+        "timestamp": "2026-02-16 09:37:09",
+        "action": "Marked attendance"
+      },
+      {
+        "type": "attendance",
+        "user_id": "IT001",
+        "user_name": "David Wilson",
+        "timestamp": "2026-02-15 00:37:09",
+        "action": "Marked attendance"
+      },
+      {
+        "type": "attendance",
+        "user_id": "EE002",
+        "user_name": "Grace Lee",
+        "timestamp": "2026-02-15 08:37:09",
+        "action": "Marked attendance"
+      },
+      {
+        "type": "attendance",
+        "user_id": "EE001",
+        "user_name": "Emma Brown",
+        "timestamp": "2026-02-15 16:37:09",
+        "action": "Marked attendance"
+      },
+      {
+        "type": "attendance",
+        "user_id": "CS004",
+        "user_name": "Alice Johnson",
+        "timestamp": "2026-02-15 20:37:09",
+        "action": "Marked attendance"
+      },
+      {
+        "type": "attendance",
+        "user_id": "ME001",
+        "user_name": "David Wilson",
+        "timestamp": "2026-02-15 07:37:09",
+        "action": "Marked attendance"
+      },
+      {
+        "type": "attendance",
+        "user_id": "ME001",
+        "user_name": "Bob Smith",
+        "timestamp": "2026-02-16 17:37:09",
+        "action": "Marked attendance"
+      },
+      {
+        "type": "attendance",
+        "user_id": "EE002",
+        "user_name": "Alice Johnson",
+        "timestamp": "2026-02-16 00:37:09",
+        "action": "Marked attendance"
+      },
+      {
+        "type": "attendance",
+        "user_id": "EE002",
+        "user_name": "Bob Smith",
+        "timestamp": "2026-02-16 09:37:09",
+        "action": "Marked attendance"
+      },
+      {
+        "type": "attendance",
+        "user_id": "CS001",
+        "user_name": "Grace Lee",
+        "timestamp": "2026-02-15 13:37:09",
+        "action": "Marked attendance"
+      },
+      {
+        "type": "attendance",
+        "user_id": "CS002",
+        "user_name": "Emma Brown",
+        "timestamp": "2026-02-15 04:37:09",
+        "action": "Marked attendance"
+      },
+      {
+        "type": "attendance",
+        "user_id": "CS004",
+        "user_name": "Alice Johnson",
+        "timestamp": "2026-02-15 16:37:09",
+        "action": "Marked attendance"
+      },
+      {
+        "type": "attendance",
+        "user_id": "ME002",
+        "user_name": "Henry Taylor",
+        "timestamp": "2026-02-16 22:37:09",
+        "action": "Marked attendance"
+      },
+      {
+        "type": "attendance",
+        "user_id": "CS001",
+        "user_name": "Ivy Chen",
+        "timestamp": "2026-02-15 00:37:09",
+        "action": "Marked attendance"
+      },
+      {
+        "type": "attendance",
+        "user_id": "EE002",
+        "user_name": "Alice Johnson",
+        "timestamp": "2026-02-15 17:37:09",
+        "action": "Marked attendance"
+      },
+      {
+        "type": "attendance",
+        "user_id": "CS005",
+        "user_name": "David Wilson",
+        "timestamp": "2026-02-15 16:37:09",
+        "action": "Marked attendance"
+      },
+      {
+        "type": "attendance",
+        "user_id": "CS002",
+        "user_name": "Ivy Chen",
+        "timestamp": "2026-02-16 12:37:09",
+        "action": "Marked attendance"
+      },
+      {
+        "type": "attendance",
+        "user_id": "CS001",
+        "user_name": "Bob Smith",
+        "timestamp": "2026-02-16 08:37:09",
+        "action": "Marked attendance"
+      },
+      {
+        "type": "attendance",
+        "user_id": "CS003",
+        "user_name": "Alice Johnson",
+        "timestamp": "2026-02-15 01:37:09",
+        "action": "Marked attendance"
+      }
+    ],
+    "class_wise_stats": [
+      {
+        "class": "CS 4th Year",
+        "total_students": 45,
+        "present_today": 42,
+        "attendance_rate": 93.3
+      },
+      {
+        "class": "EE 3rd Year",
+        "total_students": 38,
+        "present_today": 35,
+        "attendance_rate": 92.1
+      },
+      {
+        "class": "ME 2nd Year",
+        "total_students": 41,
+        "present_today": 36,
+        "attendance_rate": 87.8
+      },
+      {
+        "class": "IT 4th Year",
+        "total_students": 32,
+        "present_students": 29,
+        "attendance_rate": 90.6
+      },
+      {
+        "class": "Faculty",
+        "total_members": 18,
+        "present_today": 16,
+        "attendance_rate": 88.9
+      }
+    ],
+    "attendance_by_time": [
+      {
+        "time_slot": "08:00-09:00",
+        "count": 45,
+        "percentage": 31.7
+      },
+      {
+        "time_slot": "09:00-10:00",
+        "count": 67,
+        "percentage": 47.2
+      },
+      {
+        "time_slot": "10:00-11:00",
+        "count": 23,
+        "percentage": 16.2
+      },
+      {
+        "time_slot": "11:00-12:00",
+        "count": 7,
+        "percentage": 4.9
+      }
+    ]
+  }
+}

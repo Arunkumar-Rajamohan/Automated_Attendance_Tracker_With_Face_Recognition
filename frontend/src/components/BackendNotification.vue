@@ -1,33 +1,3 @@
-<template>
-  <div v-if="!isDismissed" class="backend-notification">
-    <div class="notification-content">
-      <div class="notification-icon">
-        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
-          <circle cx="12" cy="12" r="10"></circle>
-          <path d="M12 6v6l4 2"></path>
-        </svg>
-      </div>
-      <div class="notification-text">
-        <h4 class="notification-title">Frontend Demo Notice (You can safely cut this!)</h4>
-        <p class="notification-message">
-          This is a frontend-only demo for showcase purposes. The complete application with full backend functionality,
-          including face recognition, database operations, and real-time attendance tracking, is available in my
-          <a href="https://github.com/Lusan-sapkota/Face-Recognition-Based-Attendance-System" target="_blank"
-            rel="noopener noreferrer" class="github-link">
-            GitHub repository
-          </a>
-        </p>
-      </div>
-      <button @click="dismiss" class="dismiss-btn" title="Dismiss notification">
-        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
-          <line x1="18" y1="6" x2="6" y2="18"></line>
-          <line x1="6" y1="6" x2="18" y2="18"></line>
-        </svg>
-      </button>
-    </div>
-  </div>
-</template>
-
 <script setup lang="ts">
 import { ref, onMounted } from 'vue'
 
